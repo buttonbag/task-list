@@ -10,4 +10,10 @@ console.log("🌱 Database seeded.");
 
 async function seed() {
   // TODO
+  // create 1 user with 3 tasks
+  
+  const user1 = await createUser({username: "user1", password: "1234"});
+  for (let i = 1; i <= 3; i++) {
+    await createTask({title:`write code ${i}`, done: false, userId: user1.id});
+  }
 }
