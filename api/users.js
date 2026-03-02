@@ -24,7 +24,6 @@ router.post("/login",
     const user = await getUserByUsernameAndPassword(username,password); // find user
     if(!user) return res.status(401).send("Invalid username or password."); // validate user
     const token = createToken({id: user.id});
-    console.log(token, "<~~~~~~~");
 
     res.status(200).send(token);
 });
