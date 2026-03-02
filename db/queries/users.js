@@ -27,25 +27,27 @@ export const createUser = async(username, password) =>{
 }
 
 export const getUserByUsernameAndPassword = async(username, password) =>{
-
-    // query insert into users
-    const sql=`
-    SELECT * 
-    FROM users
-    WHERE username = $1
-    `;
-
-    // query the database
-    const {rows: [user]} = await db.query(sql, [username]);
-    if(!user) return null;
-
-    // validate user
-    const isValid = await bcrypt.compare(password, user.password);
-    if(!isValid) return null;
-    
-    // return user
-    return user;
-    
-
+try {
+  // query insert into users
+  const sql=`
+  SELECT * 
+  FROM users
+  WHERE username = $1
+  `;
+  
+  // query the database
+  const {rows: [user]} = await db.query(sql, [username]);
+  if(!user) return null;
+  
+  // validate user
+  const isValid = await bcrypt.compare(password, user.password);
+  if(!isValid) return null;
+  
+  // return user
+  return user;
+  
+  } catch (err) {
+    console.error("ERROR FINDING USER: ", err);
+  }
 
 }
