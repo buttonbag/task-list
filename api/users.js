@@ -9,7 +9,6 @@ import requireBody from "#middleware/requireBody";
 router.post("/register", 
   async (req,res)=>{
     const {username,password} = req.body;
-    console.log(username,password);
     
     const newUser = await createUser(username,password);
     const token = createToken({id: newUser.id});
