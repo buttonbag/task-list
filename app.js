@@ -2,7 +2,8 @@ import express from "express";
 const app = express();
 export default app;
 
-import usersRouter from "#api/users"
+import usersRouter from "#api/users";
+import tasksRouter from "#api/tasks";
 import getUserFromToken from "#middleware/getUserFromToken";
 
 app.use(express.json());
@@ -11,6 +12,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(getUserFromToken);
 
 app.use("/users", usersRouter);
+app.use("/tasks", tasksRouter);
 
 app.use((err, req, res, next) => {
   switch (err.code) {
